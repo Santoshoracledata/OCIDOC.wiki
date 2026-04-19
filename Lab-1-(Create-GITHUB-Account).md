@@ -1,6 +1,6 @@
 # Step 1 :- Create Github 
 
-##  Step 1 :- Create Github 
+##  Step 2 :- Create Github 
 
 ```
 ls -lrth
