@@ -1,0 +1,2 @@
+# Compartment 
+- A compartment in Oracle Cloud Infrastructure (OCI) is a fundamental logical container for organizing and isolating resources like Compute, Storage and Networking. Every OCI resource must belong to a compartment , acting as mandatory security and governance boundary. They enable tailored access control policies and cost tracking across a hierarchy up to Seven level Deep 
