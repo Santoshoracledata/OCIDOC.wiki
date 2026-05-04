@@ -116,10 +116,8 @@
 <img width="1366" height="768" alt="image" src="https://github.com/user-attachments/assets/9911c927-ce17-4a1c-b21e-0bf1913870c9" />
 
 ***
-- Then Finally Click on Create button 
-
-- Then Open Puttygen app and upload private key to convert it to ppk format and save it that key is used to login VM server whnever we want to connect to Virtual Machine 
-<img width="667" height="426" alt="server connection in putty" src="https://github.com/user-attachments/assets/e94b77c9-a2ae-4331-a40c-dc3918290e37" />
+- Then Finally Click on Create button, Then Open Puttygen app and upload private key to convert it to ppk format and save it that key is used to login VM server whnever we want to connect to Virtual Machine 
+<img width="605" height="473" alt="puttygenppkkey" src="https://github.com/user-attachments/assets/20dd2af1-4c6d-49c1-a918-6de93994027a" />
 
 ***
 - Then Open Putty paste IP at host name as 130.61.129.46
