@@ -1,0 +1,1 @@
+ Performance monitoring and alerting for CPU and memory usage in Oracle Cloud Infrastructure (OCI) is handled primarily through the native Monitoring service, which ingests metrics from the Oracle Cloud Agent running on compute instances. By configuring alarms for specific thresholds (e.g., >80% usage), you can receive automatic notifications
