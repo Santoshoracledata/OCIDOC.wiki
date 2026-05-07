@@ -48,34 +48,88 @@ Step 3: Apply access control (IAM policies)
 * Admins → access all compartments
 * HR team → access only HR
 
+***
+
 # Steps To Create Compartments in OCI
 
-**- Login to OCI Account and add your login details after sign in authentication is required which is send on your phone approve it and login**
-<img width="1366" height="768" alt="image" src="https://github.com/user-attachments/assets/c2cf6b9d-36bb-47b8-8054-d21bd533b559" />
+- Go to Burger Menu Select Identity & Security Option then Identity -> Compartment , click on compartment.
 
-**- After login to OCI Acoount at right most corner you will get your details like regin where you created the account , username , tenancy name**
+<img width="1366" height="768" alt="image" src="https://github.com/user-attachments/assets/1eedf121-0097-4626-a552-bb52221e878a" />
 
-<img width="1366" height="768" alt="image" src="https://github.com/user-attachments/assets/29aa398d-f5f6-4916-bb14-4ba1008f69c8" />
+***
+- Click on St_practice2 compartment which is already created 
+<img width="1366" height="768" alt="image" src="https://github.com/user-attachments/assets/050d8595-e22e-4d08-83e1-70b65448567c" />
+***
+- Here Application Compartment is St_practice compartment which is child compartment of cloudskill compartment (root , parent compartment) 
+<img width="1366" height="768" alt="image" src="https://github.com/user-attachments/assets/9971c427-ca3e-420b-b5d3-461cd033d324" />
+
+***
+-  Now  Here We got a Project of Company Myntra , They want to move there data to cloud so here we will create a Application compartment names Myntra
+ under St_practice2 compartment 
+<img width="1366" height="768" alt="image" src="https://github.com/user-attachments/assets/eff93d4f-259d-4883-b429-7832239f88aa" />
+
+***
+- Now Myntra Application Compartment is created under which we create sub compartment for network service and compute and storage related services 
+ Now child compartment Myntra_Network_compartment is Created for network related Service
+<img width="1366" height="768" alt="image" src="https://github.com/user-attachments/assets/b30c6990-aaea-4e24-b187-95a1aba08a4a" />
+
+***
+- Again Myntra_Compute_and_storage_compartment is created for compute and storage related services
+<img width="1366" height="768" alt="image" src="https://github.com/user-attachments/assets/fa7a3ba0-a400-4302-a3ef-dc0bd0490c96" />
+***
+- Here One Application Compartment is created and under that 2 sub compartments are created for network and compute related Service 
+<img width="1366" height="768" alt="image" src="https://github.com/user-attachments/assets/776a7f07-2650-4edc-9864-fff304a1dd62" />
 
 
-**- Then click on upper left corner where burger menu is there click on it to see menus **
-
-<img width="1366" height="768" alt="image" src="https://github.com/user-attachments/assets/d391922c-3460-4bad-a51e-1868fb9bf1f1" />
-
-**- Click on Identity and Security and then Compartment **
-
-<img width="1366" height="768" alt="image" src="https://github.com/user-attachments/assets/0b1bde41-8909-4582-ac25-1f4e45825a2b" />
-
-**- Here cloudskill(root) St_practice2 is an Application Compartment for practice purpose created , Normally it is an application name so this compartment is know as application level compartment child compartment , below that we can create compartment which is service compartment where we can provide services like compute,network and storage )**
-
-<img width="1366" height="768" alt="image" src="https://github.com/user-attachments/assets/b605a6d7-bab1-4e28-b74d-187935deaa5e" />
-
-**- Below 3 compartments are created in St_practice2 compartment Production_Compartment , Test_Compartment , Developmemt_Compartment**
-
-<img width="1366" height="768" alt="image" src="https://github.com/user-attachments/assets/f00604bd-b999-4533-8797-9610b0e977c7" />
 
 
 
- 
 
 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+***
