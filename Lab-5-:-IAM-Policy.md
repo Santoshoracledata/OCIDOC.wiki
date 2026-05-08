@@ -45,20 +45,11 @@
 <img width="1366" height="768" alt="image" src="https://github.com/user-attachments/assets/31cfac96-a848-433e-af00-349f41ea6cfa" />
 
 ***
-- Then select the particular compartment where where you can add policies here i am creating policies for st_practice2_compute_and_storage_compartment
-
-<img width="1366" height="768" alt="image" src="https://github.com/user-attachments/assets/22c5ce7f-acdf-4327-b055-678e1a0c6875" />
-
-***
-
-- Then click on create policy button and give the name compute_policy and compartment name as  st_practice2_compute_and_storage_compartment
-<img width="1366" height="768" alt="image" src="https://github.com/user-attachments/assets/ab2c7e81-4426-40ea-a4ce-7a328528f677" />
-
+- Then Click on Create Policy named flipkart_network_policy 
+<img width="1366" height="768" alt="image" src="https://github.com/user-attachments/assets/9940eff4-7435-4a94-84b9-b93307d94f85" />
 
 ***
 
-- below name of policy we can write statement in query editor 
-<img width="1366" height="768" alt="image" src="https://github.com/user-attachments/assets/089c01a4-55aa-493f-b68b-b840f13a802d" />
 
 
 
@@ -73,24 +64,10 @@
 
 
 
+***
 
+***
 
+***
 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
+***
