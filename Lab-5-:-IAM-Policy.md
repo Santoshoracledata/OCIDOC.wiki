@@ -46,28 +46,21 @@
 
 ***
 - Then Click on Create Policy named flipkart_network_policy 
-<img width="1366" height="768" alt="image" src="https://github.com/user-attachments/assets/9940eff4-7435-4a94-84b9-b93307d94f85" />
+
+<img width="1366" height="768" alt="image" src="https://github.com/user-attachments/assets/25550639-ff27-4e1f-ad16-fd6d48910854" />
 
 ***
-
-
-
-
-
-
-
-
-
-
-
-
-
-
+- Then Click on Policy Builder where we can write a policy 
+Allow group Santosh_flipkart_group to manage all-resources in compartment flipkart_network_compartment
+<img width="1366" height="768" alt="image" src="https://github.com/user-attachments/assets/190f8866-4319-4817-a726-2054e45f2d40" />
 
 ***
+- Policy flipkart_network_policy is created 
+<img width="1366" height="768" alt="image" src="https://github.com/user-attachments/assets/67ae404a-3e8d-49c8-91dc-35b16ab9eb52" />
 
-***
 
-***
 
-***
+
+
+
+
