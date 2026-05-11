@@ -94,6 +94,43 @@ Paravirtualized is only work with Oracle Linux
 <img width="672" height="421" alt="50gbattachedsda" src="https://github.com/user-attachments/assets/92f8db9b-1bfc-4076-849e-7462e9e60234" />
 
 ***
+- Mounting Block Volumes for Immediate Use
+            +---------------------------+
+            |     Raw Block Device      |
+            |   (/dev/sdb, /dev/nvme1)  |
+            +-------------+-------------+
+                          |
+                          v
+            +---------------------------+
+            |     PV – Physical Volume  |
+            |  (LVM metadata + PEs)     |
+            +-------------+-------------+
+                          |
+                          v
+            +---------------------------+
+            |     VG – Volume Group     |
+            |  (Storage pool of PVs)    |
+            +-------------+-------------+
+                          |
+                          v
+            +---------------------------+
+            |     LV – Logical Volume   |
+            | (Flexible virtual disk)   |
+            +-------------+-------------+
+                          |
+                          v
+            +---------------------------+
+            |   Filesystem (ext4/xfs)   |
+            | (Organizes files/dirs)    |
+            +-------------+-------------+
+                          |
+                          v
+            +---------------------------+
+            |        Mount Point        |
+            |   (/data, /mnt/backup)    |
+            +---------------------------+
+
+***
 
 - Then run command df -h which shows newly created boot volume is not attached (Here this shows particular volume is not mounted to the instance)
 <img width="663" height="417" alt="df-h" src="https://github.com/user-attachments/assets/aefc5ab2-5ea7-4981-bcd7-083cbf2a20c3" />
