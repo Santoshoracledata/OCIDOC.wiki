@@ -94,81 +94,140 @@ Paravirtualized is only work with Oracle Linux
 <img width="672" height="421" alt="50gbattachedsda" src="https://github.com/user-attachments/assets/92f8db9b-1bfc-4076-849e-7462e9e60234" />
 
 ***
-- Mounting Block Volumes for Immediate Use
-            +---------------------------+
-            |     Raw Block Device      |
-            |   (/dev/sdb, /dev/nvme1)  |
-            +-------------+-------------+
-                          |
-                          v
-            +---------------------------+
-            |     PV – Physical Volume  |
-            |  (LVM metadata + PEs)     |
-            +-------------+-------------+
-                          |
-                          v
-            +---------------------------+
-            |     VG – Volume Group     |
-            |  (Storage pool of PVs)    |
-            +-------------+-------------+
-                          |
-                          v
-            +---------------------------+
-            |     LV – Logical Volume   |
-            | (Flexible virtual disk)   |
-            +-------------+-------------+
-                          |
-                          v
-            +---------------------------+
-            |   Filesystem (ext4/xfs)   |
-            | (Organizes files/dirs)    |
-            +-------------+-------------+
-                          |
-                          v
-            +---------------------------+
-            |        Mount Point        |
-            |   (/data, /mnt/backup)    |
-            +---------------------------+
+- Mounting Block Volumes for Immediate Use (Below are the process and steps to create block volume )
+    
+**  -> Raw Block Device (/dev/sdb, /dev/nvme1) ->  PV – Physical Volume (LVM metadata + PEs) -> VG - Volume Group(storage pool of  PVs) -> LV - Logical Volume (Felxible Virtual Disk) -> Filesystem (ext4/xfs) (Organizes files/dirs)  -> Mount Point(/data, /mnt/backup)**
 
 ***
+Create a new partition
+Format the Disk
 
-- Then run command df -h which shows newly created boot volume is not attached (Here this shows particular volume is not mounted to the instance)
-<img width="663" height="417" alt="df-h" src="https://github.com/user-attachments/assets/aefc5ab2-5ea7-4981-bcd7-083cbf2a20c3" />
+Run fdisk /dev/sdb command , and type m for help
 
-***
-- Then for mounting purpose we first format the disk by sing the command fdisk /dev/sdb(sdb is a block volume name created in putty ) then after that command enter M to get help 
-<img width="662" height="429" alt="help -m" src="https://github.com/user-attachments/assets/8a2a9c7d-55df-42db-a24f-1ab4766510f4" />
+fdisk /dev/sdb
 
-***
-- Now we are going to create partition by using the command n we  go with the primary partition p and partition number default 1 and sector default as 2048
-<img width="665" height="422" alt="2048" src="https://github.com/user-attachments/assets/2c382bcc-1561-4626-8965-7422bda7b949" />
+<img width="633" height="611" alt="fdisk" src="https://github.com/user-attachments/assets/deb02e63-42a0-44f2-84dd-53e12cdb7e70" />
 
-***
-- created a new partition of type linux and of size 50GB then we  write w command to write to partition
-Now we are going to create physical volume with the command "pvcreate /dev / sdb1"
-<img width="662" height="426" alt="pvcreated" src="https://github.com/user-attachments/assets/46a490d1-1f76-4f3e-9adb-c3530dbe2f70" />
+<img width="451" height="646" alt="m command action" src="https://github.com/user-attachments/assets/46a4fe41-9892-4e0c-bdbe-449d0e223353" />
 
 ***
-- Now we can check Physical Volume is created or not using command "pvdisplay/dev/sdb1"
-<img width="663" height="423" alt="pvdisplay" src="https://github.com/user-attachments/assets/8139901f-1d5b-4a2b-b0cc-7fb7e4bc5a0c" />
+Type “n” to create a new partition
+
+select default and type "w"
+
+<img width="450" height="122" alt="partition n" src="https://github.com/user-attachments/assets/948f1f89-fda9-4348-839c-90d7d203a96b" />
+
+<img width="1366" height="768" alt="image" src="https://github.com/user-attachments/assets/748fdbca-6f43-4ecc-bb45-9f94d490454e" />
+
+<img width="522" height="148" alt="partition altereed" src="https://github.com/user-attachments/assets/57d6f886-82ae-4db0-a93b-c6e8e668f183" />
 
 ***
-- Now we have to create Volume Group using command " vgcreate vg_u01 /dev/sdb1" , and created volume group can be seen using "vgdisplay vg_u01 /dev/sdb1"
-<img width="748" height="470" alt="vgcreatedsiplay" src="https://github.com/user-attachments/assets/808e2924-938f-4dfa-bca4-73b5143723f7" />
+2.Create a Physical Volume
+pvcreate /dev/sdb1
+<img width="480" height="85" alt="pv create" src="https://github.com/user-attachments/assets/868dcc77-76cd-4b3d-95e5-9b97badc5fd2" />
+
+To display the physical volume created,
+pvdisplay /dev/sdb1
+<img width="558" height="284" alt="pv display" src="https://github.com/user-attachments/assets/8c6f35ac-f54d-44ff-9fc2-77f67855c454" />
 
 ***
-- Next we will create logical volume using the command "lvcreate -1 12799 -n lv_u01 vg_u01"
-<img width="536" height="289" alt="lvcreated" src="https://github.com/user-attachments/assets/9ff187f3-3dff-47c2-b2ed-d12d6b4bc1b2" />
+3.Create a Volume Group
+
+- vgcreate vg_u01 /dev/sdb1
+
+<img width="477" height="77" alt="vg created" src="https://github.com/user-attachments/assets/780cd80a-11e7-4783-824e-3aa4973b4c8c" />
+
+
+- Run “vgdisplay vg_u01” to display the volume group created and to see the Number of Physical Extent
+
+- vgdisplay vg_u01
+<img width="589" height="429" alt="vg display vg1" src="https://github.com/user-attachments/assets/58aa6544-3e36-4516-af14-2bba72627fc2" />
 
 ***
-- Logical volume is created inside our volume group. using the command "ls -l /dev/mapper/vg_u01-lv_u01"
-<img width="624" height="216" alt="devmaper" src="https://github.com/user-attachments/assets/1f1d99b1-4096-466a-aaab-85eb4dd13c46" />
-***
-- Format this logical volume using a file system usingn command "mkfs.ext4 /dev/mapper/vg_u01-lv_u01"
-<img width="634" height="283" alt="laststep" src="https://github.com/user-attachments/assets/257cf104-1502-457b-be73-28209d1033d0" />
+4.Create a logical volume and map it to our volume group
+- lvcreate -l 12799 -n lv_u01 vg_u01
+
+<img width="527" height="69" alt="logical volume create" src="https://github.com/user-attachments/assets/e04cd20b-caa5-4343-9d00-a92358aa4956" />
+
+- The number 12799 represents the extent size in the volume group vg_u01. Each extent is typically 4MB, so this would create a logical volume of approximately 51.2GB (12799 extents * 4MB per extent).
+- to check the size of created lv run lsblk
+- lsblk
+
+<img width="535" height="240" alt="logical volume create u01" src="https://github.com/user-attachments/assets/21aa7668-0e66-40c4-8759-b96c0690db9f" />
+
+-ls -l /dev/mapper/vg_u01-lv_u01
+<img width="669" height="63" alt="logical volume create u01lslv" src="https://github.com/user-attachments/assets/aa411184-9dd1-4be3-b8c9-7916b54c824b" />
+
+-Logical volume is created inside our volume group.
 
 ***
-- Create a Directory and mount the logical volume “mkdir /u01” and mount and mount ext4 file system
+5.Format this logical volume using a file system
+
+-  mkfs.ext4 /dev/mapper/vg_u01-lv_u01
+<img width="666" height="200" alt="formatiing lv" src="https://github.com/user-attachments/assets/b328c598-b738-41ce-9925-95349df0a3eb" />
+
+- Create a Directory and mount the logical volume “mkdir /u01” 
+- and mount ext4 file system
+- mount –t ext4 /dev/mapper/vg_u01-lv_u01 /u01
+- mkdir /u01
+- mount -t ext4 /dev/mapper/vg_u01-lv_u01 /u01
+<img width="660" height="311" alt="mkdir created" src="https://github.com/user-attachments/assets/6032d8e2-b4b7-4e93-914a-e698d844ae63" />
+
+<img width="648" height="240" alt="df -f to see" src="https://github.com/user-attachments/assets/e5a44998-bbf8-4903-a555-3d0c42ccb8ca" />
+
+Now we can see the logical volume is mounted.
+
+***
+6. Mount this volume permanently in /etc/fstab or else after server reboot this volume will be removed.
+-vi /etc/fstab
+
+<img width="1031" height="531" alt="final" src="https://github.com/user-attachments/assets/61fc344a-2085-45eb-88b1-d52ee1346d57" />
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 
 
