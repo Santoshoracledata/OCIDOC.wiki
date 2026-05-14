@@ -58,7 +58,7 @@ Differences between TCP and UDP
 - An untrusted network refers to any network that is external to the secure internal networks managed by an organization. This type of network is considered "untrusted" because the organization does not have control over its security or management, making it a potential risk for data transmission or access.
 
 ***
-##  In networking and cloud environments such as Oracle Corporation, Trusted and Untrusted Networks are security concepts used to classify networks based on how secure and reliable they are.
+- In networking and cloud environments such as Oracle Corporation, Trusted and Untrusted Networks are security concepts used to classify networks based on how secure and reliable they are.
 
 ### Trusted Network
  A trusted network is a network that an organization controls and considers secure.
