@@ -137,6 +137,48 @@ In this architecture:
 **You trust people inside your house more than strangers outside, so you apply stronger protection at the boundary.**
 
 ***
+# Route 
+- A router is a networking device that connects multiple networks and forwards data packets between them using IP addresses.It helps devices communicate with other networks, including the internet.
+
+**Main Purpose of a Router**
+• Connect different networks 
+• Route data to the correct destination 
+• Manage internet traffic 
+• Provide communication between devices and networks 
+
+**How a Router Works**
+
+1. A device sends data to the router. 
+2. The router checks the destination IP address. 
+3. It chooses the best path for the data. 
+4. The data is forwarded to the target network. 
+
+**Functions of a Router**
+
+• Packet forwarding 
+• Path selection (routing) 
+• Network traffic management 
+• NAT (Network Address Translation) 
+
+## Types of Routers
+1. Wireless Router : Provides Wi-Fi and internet access. 
+2. Core Router : Used inside large enterprise or ISP networks. 
+3. Edge Router : Connects internal networks to external networks. 
+4. Virtual Router : Software-based router in cloud environments. 
+
+**Router in OCI**
+
+## In Oracle Cloud Infrastructure:
+• Dynamic Routing Gateway (DRG) acts like a router between OCI and on-premises networks. 
+• Route tables control how traffic moves between subnets and gateways. 
+
+**Simple Real-Life Analogy**
+
+A router is like a traffic police officer or GPS system:
+• It decides the best route for vehicles (data) to reach their destination. 
+
+***
+
 # Firewall
 
 - A firewall is a security system that monitors and controls incoming and outgoing network traffic based on predefined security rules. It acts like a barrier between a trusted network and an untrusted network (such as the internet).
