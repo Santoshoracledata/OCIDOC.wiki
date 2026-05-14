@@ -15,7 +15,7 @@
 - The User Datagram Protocol, or UDP, is a communication protocol used across the Internet for especially time-sensitive transmissions such as video playback or DNS lookups. It speeds up communications by not formally establishing a connection before data is transferred.
 
 ***
-# TCP vs. UDP
+# 1.TCP vs. UDP
 - TCP (Transmission Control Protocol) and UDP (User Datagram Protocol) are two core protocols of the Transport Layer of the OSI and TCP/IP models. Both are responsible for end-to-end communication between applications, but they differ significantly in terms of reliability, speed, and use cases. Understanding the difference between TCP and UDP is essential for designing efficient and reliable networked systems.
 
 - ## Transmission Control Protocol (TCP)
@@ -50,6 +50,8 @@ Differences between TCP and UDP
 |Used by HTTP, HTTPS, FTP, SMTP|Used by DNS, DHCP, VoIP, Streaming|
 
 ***
+#2 Trust & Untrust Network
+
 ## Trusted Network 
 - A trusted network is one that is secure, reliable, and well-protected against unauthorized access, data breaches, and other cyber threats. Trusted networks are typically present within your larger corporate network, or in a trusted partner's network that has all the necessary security measures in place.
 
@@ -137,49 +139,8 @@ In this architecture:
 **You trust people inside your house more than strangers outside, so you apply stronger protection at the boundary.**
 
 ***
-# Route 
-- A router is a networking device that connects multiple networks and forwards data packets between them using IP addresses.It helps devices communicate with other networks, including the internet.
 
-**Main Purpose of a Router**
-• Connect different networks 
-• Route data to the correct destination 
-• Manage internet traffic 
-• Provide communication between devices and networks 
-
-**How a Router Works**
-
-1. A device sends data to the router. 
-2. The router checks the destination IP address. 
-3. It chooses the best path for the data. 
-4. The data is forwarded to the target network. 
-
-**Functions of a Router**
-
-• Packet forwarding 
-• Path selection (routing) 
-• Network traffic management 
-• NAT (Network Address Translation) 
-
-## Types of Routers
-1. Wireless Router : Provides Wi-Fi and internet access. 
-2. Core Router : Used inside large enterprise or ISP networks. 
-3. Edge Router : Connects internal networks to external networks. 
-4. Virtual Router : Software-based router in cloud environments. 
-
-**Router in OCI**
-
-## In Oracle Cloud Infrastructure:
-• Dynamic Routing Gateway (DRG) acts like a router between OCI and on-premises networks. 
-• Route tables control how traffic moves between subnets and gateways. 
-
-**Simple Real-Life Analogy**
-
-A router is like a traffic police officer or GPS system:
-• It decides the best route for vehicles (data) to reach their destination. 
-
-***
-
-# Firewall
+# 2.Firewall
 
 - A firewall is a security system that monitors and controls incoming and outgoing network traffic based on predefined security rules. It acts like a barrier between a trusted network and an untrusted network (such as the internet).
 
@@ -227,8 +188,48 @@ A firewall is like a security guard at a building entrance:
 • Authorized people → allowed inside 
 • Unauthorized people → stopped at the gate 
 
+# 3.Route 
+- A router is a networking device that connects multiple networks and forwards data packets between them using IP addresses.It helps devices communicate with other networks, including the internet.
+
+**Main Purpose of a Router**
+• Connect different networks 
+• Route data to the correct destination 
+• Manage internet traffic 
+• Provide communication between devices and networks 
+
+**How a Router Works**
+
+1. A device sends data to the router. 
+2. The router checks the destination IP address. 
+3. It chooses the best path for the data. 
+4. The data is forwarded to the target network. 
+
+**Functions of a Router**
+
+• Packet forwarding 
+• Path selection (routing) 
+• Network traffic management 
+• NAT (Network Address Translation) 
+
+## Types of Routers
+1. Wireless Router : Provides Wi-Fi and internet access. 
+2. Core Router : Used inside large enterprise or ISP networks. 
+3. Edge Router : Connects internal networks to external networks. 
+4. Virtual Router : Software-based router in cloud environments. 
+
+**Router in OCI**
+
+## In Oracle Cloud Infrastructure:
+• Dynamic Routing Gateway (DRG) acts like a router between OCI and on-premises networks. 
+• Route tables control how traffic moves between subnets and gateways. 
+
+**Simple Real-Life Analogy**
+
+A router is like a traffic police officer or GPS system:
+• It decides the best route for vehicles (data) to reach their destination. 
+
 ***
-# Gateway 
+# 4.Gateway 
 - A gateway is a network device or service that connects two different networks and allows them to communicate with each other. It acts as an entry and exit point for network traffic.
 
 ## Main Purpose of a Gateway
@@ -277,7 +278,7 @@ A gateway is like a main door or exit gate of a building:
 
 ***
 
-# Protocol
+# 5.Protocol
 - A protocol is a set of rules and standards that define how devices communicate over a network.
 Protocols ensure that data is sent, received, and understood correctly between computers, servers, and network devices.
 
