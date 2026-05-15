@@ -110,6 +110,53 @@ vgdisplay vg_u01
 
 <img width="715" height="469" alt="df -h new 123" src="https://github.com/user-attachments/assets/0305233a-6de1-4392-a46e-c2f15736daf2" />
 
+<img width="716" height="471" alt="1lsblk" src="https://github.com/user-attachments/assets/302f5e25-c6c9-416c-9a25-559575ce3baf" />
+
+
+***
+Now, we Extend the Logical volume
+
+ - lvextend -l +100%FREE /dev/mapper/vg_u01-lv_u01
+
+<img width="716" height="262" alt="lvextend" src="https://github.com/user-attachments/assets/9d22605a-4b3a-479d-9cae-8db2c41335a5" />
+
+***
+ - But df –h still shows the old value
+
+<img width="648" height="240" alt="df -f to see" src="https://github.com/user-attachments/assets/fe034464-56c1-4dba-8ba2-b9b8b020212c" />
+
+***
+- Now The last step is to resize the file system to extended 10 gb with right file format
+
+resize2fs /dev/mapper/vg_u01-lv_u01
+
+<img width="713" height="116" alt="111" src="https://github.com/user-attachments/assets/e27e3a03-8aaf-41dd-856a-18c526301b81" />
+
+***
+- Finally, as shown in the screen below, running df -h confirms that the logical volume has been extended to the required size
+
+<img width="721" height="470" alt="1final" src="https://github.com/user-attachments/assets/1a9b6ffd-a4a8-447a-9a25-e4c825430174" />
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 
 
