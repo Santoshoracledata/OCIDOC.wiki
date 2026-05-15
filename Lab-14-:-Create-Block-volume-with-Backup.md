@@ -60,6 +60,7 @@ Paravirtualized is only work with Oracle Linux
 
 ***
 -Then Go to Connections -> SSH -> Auth -> Credentials -> then upload Private Key which is converted to PPK format using Puttygen application then click on Open 
+
 <img width="460" height="453" alt="puttyuploadprivatekeynew" src="https://github.com/user-attachments/assets/416be499-57e1-4961-a9d3-7b16512bb383" />
 
 ***
@@ -67,11 +68,12 @@ Paravirtualized is only work with Oracle Linux
 <img width="667" height="420" alt="commandprompt1" src="https://github.com/user-attachments/assets/8d060255-1baa-4b70-aba6-2b2c7913515c" />
 
 ***
-- Then write a a command lsblk - this command will shows volumes in your instance , here only one voule is showing sda 100 GB 
-<img width="664" height="422" alt="commandpromptlsblk" src="https://github.com/user-attachments/assets/769b5286-2a0a-47f6-8e50-8c4368e9ce7b" />
+- Then write a a command lsblk - this command will shows volumes in your instance here only one volume is showing sda 100 GB 
+<img width="659" height="414" alt="blockvolume100" src="https://github.com/user-attachments/assets/21f62ac0-254b-4aef-ac31-d43ba50ba81b" />
 
 ***
 - But We are created boot volume as 50GB Now We will attach Block Volume to this volume -> go to Oci console -> Block Volume Bastion-Block -> go to Attached Instances -> 
+
 <img width="1366" height="768" alt="image" src="https://github.com/user-attachments/assets/ffc2eaff-86ea-4993-9197-be930d55dd52" />
 
 ***
@@ -85,12 +87,11 @@ Paravirtualized is only work with Oracle Linux
 ***
 
 - Then In putty we got the successfull message that is the boot volume is attached to volume 
+
 <img width="1181" height="511" alt="puttyattachcommands" src="https://github.com/user-attachments/assets/ff352765-82b1-4c73-8bca-df5fbd820c6b" />
 
-
 ***
-
--Then Again we run the command lsblk to see the attached boot volume of 50 GB 
+- Then Again we run the command lsblk to see the attached boot volume of 50 GB 
 <img width="672" height="421" alt="50gbattachedsda" src="https://github.com/user-attachments/assets/92f8db9b-1bfc-4076-849e-7462e9e60234" />
 
 ***
