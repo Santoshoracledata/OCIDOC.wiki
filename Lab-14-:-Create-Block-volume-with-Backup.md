@@ -97,9 +97,10 @@ Paravirtualized is only work with Oracle Linux
 ***
 - Mounting Block Volumes for Immediate Use (Below are the process and steps to create block volume )
     
-**  -> Raw Block Device (/dev/sdb, /dev/nvme1) ->  PV – Physical Volume (LVM metadata + PEs) -> VG - Volume Group(storage pool of  PVs) -> LV - Logical Volume (Felxible Virtual Disk) -> Filesystem (ext4/xfs) (Organizes files/dirs)  -> Mount Point(/data, /mnt/backup)**
+<img width="418" height="579" alt="bv_mounting_process" src="https://github.com/user-attachments/assets/520aca0d-4b5e-41eb-880f-25f0ebddde40" />
 
 ***
+
 Create a new partition
 Format the Disk
 
