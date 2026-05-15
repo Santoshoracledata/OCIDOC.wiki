@@ -125,11 +125,15 @@ select default and type "w"
 
 ***
 2.Create a Physical Volume
+
 pvcreate /dev/sdb1
+
 <img width="480" height="85" alt="pv create" src="https://github.com/user-attachments/assets/868dcc77-76cd-4b3d-95e5-9b97badc5fd2" />
 
 To display the physical volume created,
+
 pvdisplay /dev/sdb1
+
 <img width="558" height="284" alt="pv display" src="https://github.com/user-attachments/assets/8c6f35ac-f54d-44ff-9fc2-77f67855c454" />
 
 ***
@@ -143,10 +147,12 @@ pvdisplay /dev/sdb1
 - Run “vgdisplay vg_u01” to display the volume group created and to see the Number of Physical Extent
 
 - vgdisplay vg_u01
+
 <img width="589" height="429" alt="vg display vg1" src="https://github.com/user-attachments/assets/58aa6544-3e36-4516-af14-2bba72627fc2" />
 
 ***
 4.Create a logical volume and map it to our volume group
+
 - lvcreate -l 12799 -n lv_u01 vg_u01
 
 <img width="527" height="69" alt="logical volume create" src="https://github.com/user-attachments/assets/e04cd20b-caa5-4343-9d00-a92358aa4956" />
@@ -158,14 +164,16 @@ pvdisplay /dev/sdb1
 <img width="535" height="240" alt="logical volume create u01" src="https://github.com/user-attachments/assets/21aa7668-0e66-40c4-8759-b96c0690db9f" />
 
 -ls -l /dev/mapper/vg_u01-lv_u01
+
 <img width="669" height="63" alt="logical volume create u01lslv" src="https://github.com/user-attachments/assets/aa411184-9dd1-4be3-b8c9-7916b54c824b" />
 
--Logical volume is created inside our volume group.
+- Logical volume is created inside our volume group.
 
 ***
 5.Format this logical volume using a file system
 
 -  mkfs.ext4 /dev/mapper/vg_u01-lv_u01
+
 <img width="666" height="200" alt="formatiing lv" src="https://github.com/user-attachments/assets/b328c598-b738-41ce-9925-95349df0a3eb" />
 
 - Create a Directory and mount the logical volume “mkdir /u01” 
@@ -180,11 +188,24 @@ pvdisplay /dev/sdb1
 Now we can see the logical volume is mounted.
 
 ***
+
 6. Mount this volume permanently in /etc/fstab or else after server reboot this volume will be removed.
--vi /etc/fstab
+
+- vi /etc/fstab
 
 <img width="1031" height="531" alt="final" src="https://github.com/user-attachments/assets/61fc344a-2085-45eb-88b1-d52ee1346d57" />
 
+
+***
+<img width="1366" height="768" alt="last_step_block" src="https://github.com/user-attachments/assets/960bf075-6248-43db-b920-15b731400397" />
+
+
+- Next, reboot the server and check if the mounted volume is there or not
+
+<img width="1366" height="768" alt="image" src="https://github.com/user-attachments/assets/fc163c5b-1de1-40b5-8271-c2b126e295d9" />
+
+- Then use df -h command again
+<img width="639" height="392" alt="df -h last command" src="https://github.com/user-attachments/assets/ee70b64d-ffe6-42d7-8175-404cd2194b63" />
 
 
 
