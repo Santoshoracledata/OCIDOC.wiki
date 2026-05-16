@@ -51,7 +51,7 @@
 
 
 ***
-### Check the Extended Instance Configuratio
+### Check the Extended Instance Configuration
 
 <img width="1315" height="468" alt="InstanceExtend" src="https://github.com/user-attachments/assets/fcbdbee5-9b1c-42ad-a675-69aec96379cb" />
 
