@@ -86,7 +86,7 @@ And click save changes
 
 ***
 
-** Key is Assign successfully to Object Storage Bucket**
+**Custom Key is Assign successfully to Object Storage Bucket**
 
 <img width="1298" height="503" alt="11final1" src="https://github.com/user-attachments/assets/275050b7-97e7-4437-aed7-2957f8d745bb" />
 
