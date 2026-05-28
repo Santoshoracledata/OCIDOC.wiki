@@ -140,6 +140,24 @@ In Oracle Cloud Infrastructure:
 * Checking database ports
 * Verifying application ports
 
+***
+
+## Ping
+
+Generally safe, but many organizations block ICMP.
+
+## Telnet
+
+**Telnet itself is insecure because:**
+
+• Data sent in plain text
+
+• No encryption
+
+**Today mostly used only for troubleshooting.**
+
+**SSH replaced Telnet for remote login.**
+
 
 
 
