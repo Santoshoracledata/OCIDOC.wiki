@@ -1,59 +1,59 @@
-# N/W Troubleshooting – Two Servers in the Same Subnet, Unable to Reach Port (firewall-cmd)
+# N/W Troubleshooting - Two Server in the same subnet,There is issue to reach port on one of the server(Hint - firewall-cmd)
 
+**Scenario**
 
-## Scenario
+• Server A and Server B are in the same subnet.
 
-**• Server A and Server B are in the same subnet.**
+• Ping is working between servers.
 
-**• Ping is working between servers.**
+• OCI Security List / NSG rules are already configured correctly.
 
-**• OCI Security List / NSG rules are already configured correctly.**
+• Still unable to access a specific port (for example 80, 8080, 22, 443, etc.).
 
-**• Still unable to access a specific port (for example 80, 8080, 22, 443, etc.).**
-
-**• Issue may be due to Linux Firewall (firewalld) on the target server.**
-
+• Issue may be due to Linux Firewall (firewalld) on the target server.
 
 ***
 
-## Steps to Resolve the Problem
+# Troubleshooting Steps
 
-### 1. Verify Basic Connectivity
+## 1. Verify Basic Connectivity
 
-**From Server**
 
-    ping <Server_Private_IP>
+From Server
 
-    ping 10.0.0.0.94
+       ping <Server_Private_IP>
+
+       ping 10.0.0.94
 
 If ping works, network connectivity is fine. Our ping works fine.
 
-<img width="655" height="415" alt="image" src="https://github.com/user-attachments/assets/e311b6a4-f82c-4c15-a3d0-38e9ba3402db" />
+<img width="659" height="402" alt="1" src="https://github.com/user-attachments/assets/8b7c1278-b1c6-40c6-9348-3d51ce9139b1" />
 
 ***
 
-### 2. Check Port Connectivity
+## 2. Check Port Connectivity
 
 From Source Server:
 
-     telnet <Server_Private_IP> <Port_Number>
+    telnet <Server_Private_IP> <Port_Number>
 
 Example:
 
-     telnet 10.0.0.94 80
+    telnet 10.0.0.94 80
 
 
-<img width="656" height="417" alt="image" src="https://github.com/user-attachments/assets/1b5b6b62-9577-4422-9ff7-3306287f5568" />
+### img 2
+
+<img width="661" height="421" alt="2" src="https://github.com/user-attachments/assets/86fbf1b2-a11e-4ac0-9b05-e6b19c1bd152" />
 
 
 **Our connection fails, so we have to continue troubleshooting.**
 
 ***
 
-### 3. Check firewalld Status
+## 3. Check firewalld Status
 
-    systemctl status firewalld
-
+      systemctl status firewalld
 
 Output:
 
@@ -61,74 +61,81 @@ running
 
 If firewalld is running, check firewall rules. Our firewall is active(running).
 
-<img width="664" height="410" alt="image" src="https://github.com/user-attachments/assets/1c086d52-30bc-440f-8003-d4e014c760af" />
+### img 3
+
+<img width="664" height="417" alt="3" src="https://github.com/user-attachments/assets/00a60f01-beae-4e54-abbb-3669662d77b5" />
+
 
 ***
+## 4. Check Allowed Ports
 
-### 4. Check Allowed Ports
+     firewall-cmd --list-ports
 
-       firewall-cmd --list-ports
+Example Output:
 
 80/tcp
 
 If our port is not listed, firewall is blocking it or port is not added in firewall
 
-<img width="650" height="181" alt="image" src="https://github.com/user-attachments/assets/d0423fdb-1d35-4424-a816-dbf5c4f2163b" />
+<img width="666" height="420" alt="4" src="https://github.com/user-attachments/assets/99b6fef0-26b5-41f0-b489-4ef2eda0a28f" />
+
 
 ***
 
-### 5. Add Required Port
+## 5. Add Required Port
 
 Example for port 80:
 
-       firewall-cmd --permanent --zone=public --add-port=80/tcp
+            firewall-cmd --permanent --zone=public --add-port=80/tcp
 
-<img width="656" height="409" alt="image" src="https://github.com/user-attachments/assets/dcd71505-07a7-4532-9bf3-c9d1ec33a1a6" />
-
+<img width="890" height="166" alt="5" src="https://github.com/user-attachments/assets/d7ff8058-f4b0-4db1-b260-e9e747b53428" />
 
 ***
-
 Reload firewall:
 
-         firewall-cmd --reload
+      firewall-cmd –reload
 
-<img width="650" height="209" alt="image" src="https://github.com/user-attachments/assets/044a3eec-e159-46aa-b788-32e7196d5784" />
-
+<img width="854" height="148" alt="6" src="https://github.com/user-attachments/assets/458a22be-904b-4317-a858-ec08ef42fe3e" />
 
 ***
-
 Verify:
 
        firewall-cmd --list-ports
 
-
 Expected:
+
 80/tcp
 
-<img width="638" height="395" alt="image" src="https://github.com/user-attachments/assets/be4ca410-7d60-46c2-93f7-890233a354d3" />
-
+<img width="877" height="163" alt="7" src="https://github.com/user-attachments/assets/99997a02-f364-4034-a98e-7a1124924acf" />
 
 ***
-
-### 6. Test Again
-
+## 6. Test Again
 
 From Source Server:
 
-        telnet <Server_IP> <Port_Number>
+      telnet <Server_IP> <Port_Number>
 
-        telnet 10.0.0.94 80
-
+      telnet 10.0.0.94 80
 
 Expected:
 
 Connected to <Server_IP>
 
-<img width="659" height="402" alt="image" src="https://github.com/user-attachments/assets/650d1a70-db2a-4fe4-93ce-d00244e75211" />
+<img width="871" height="170" alt="8" src="https://github.com/user-attachments/assets/037b1da1-0d1a-4a7d-b5a3-1b7e5c56a9fa" />
 
 ***
 
 ### Both servers were in the same subnet and ping was working. I verified the service was listening on the required port using telnet . OCI Security List and NSG rules were already configured. Then I checked the Linux firewall using firewall-cmd --list-ports and found the port was not allowed. I added the required port using firewall-cmd --permanent –zone=public --add-port=/tcp, reloaded the firewall, and verified connectivity successfully using telnet.
+
+
+
+
+
+
+
+
+
+
 
 
 
