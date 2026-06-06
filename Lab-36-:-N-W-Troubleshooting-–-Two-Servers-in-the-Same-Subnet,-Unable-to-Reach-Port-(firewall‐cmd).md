@@ -41,9 +41,6 @@ Example:
 
     telnet 10.0.0.94 80
 
-
-### img 2
-
 <img width="661" height="421" alt="2" src="https://github.com/user-attachments/assets/86fbf1b2-a11e-4ac0-9b05-e6b19c1bd152" />
 
 
@@ -60,8 +57,6 @@ Output:
 running
 
 If firewalld is running, check firewall rules. Our firewall is active(running).
-
-### img 3
 
 <img width="664" height="417" alt="3" src="https://github.com/user-attachments/assets/00a60f01-beae-4e54-abbb-3669662d77b5" />
 
@@ -121,7 +116,7 @@ Expected:
 
 Connected to <Server_IP>
 
-<img width="871" height="170" alt="8" src="https://github.com/user-attachments/assets/037b1da1-0d1a-4a7d-b5a3-1b7e5c56a9fa" />
+<img width="757" height="111" alt="8" src="https://github.com/user-attachments/assets/84c81f14-6928-452c-8bfa-01235524aa01" />
 
 ***
 
