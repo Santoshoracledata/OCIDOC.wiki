@@ -428,8 +428,14 @@ Click Tags
 **Go to Tag Tab and click on add tag button**
 <img width="1318" height="465" alt="tag1111" src="https://github.com/user-attachments/assets/8ac2fad0-034e-4c86-a779-725497d8bb6a" />
 
+
+***
+
 <img width="1332" height="595" alt="image" src="https://github.com/user-attachments/assets/fe54d971-f133-4a1e-9a2a-dab4df11cc74" />
 
+***
+
+<img width="1327" height="582" alt="image" src="https://github.com/user-attachments/assets/d0df0d8d-e374-4055-a961-493a7a3732af" />
 
 
 
