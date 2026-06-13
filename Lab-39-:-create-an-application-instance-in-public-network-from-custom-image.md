@@ -151,11 +151,14 @@ To maintain standardization and consistency across production servers.
 
 * Network Configuration associated with the original instance
 
-
 ***
 
 ## Scenario
 
+An existing OCI instance already has the required software installed and configured. The goal is to create a Custom Image from this server and then launch a new application instance using that Custom Image.
+
+
+## Step 1: Verify required Software's Installed on the Source Instance
 
 
 
