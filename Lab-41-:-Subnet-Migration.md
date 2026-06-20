@@ -12,9 +12,9 @@
 ## 2.Detach VNIC: 
 Go to the instance details page, navigate to Attached VNICs, and either edit the primary VNIC to point to the new subnet or detach the secondary VNIC.
 
-## Reconfigure Network: 
+##3.Reconfigure Network: 
 Update the primary VNIC's subnet configuration to the target subnet.
 
-## Restart:
+## 4.Restart:
 Start the instance and verify that it has assumed an IP address in the new subnet
 
