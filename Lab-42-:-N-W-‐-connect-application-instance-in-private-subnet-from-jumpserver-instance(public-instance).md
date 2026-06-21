@@ -104,7 +104,6 @@ To allow outbound communication from the Bastion_server to the Application Insta
 
 - Navigate to the directory and create a file with the .pem extension. Paste the private key content into the file and save it.
 
-
          cd keys
 
          vi privatekey.pem
@@ -112,6 +111,17 @@ To allow outbound communication from the Bastion_server to the Application Insta
 <img width="891" height="715" alt="12" src="https://github.com/user-attachments/assets/6bff001b-e91e-496c-ba78-13c2a3e6fed1" />
 
 ***
+
+
+<img width="820" height="296" alt="0" src="https://github.com/user-attachments/assets/1c74349d-93da-4e2f-8c85-d271cafd166e" />
+
+***
+
+<img width="957" height="278" alt="00" src="https://github.com/user-attachments/assets/6450e179-10f2-4361-8bfb-9081adf5c2f9" />
+
+***
+
+
 
 **Assign the appropriate permissions to the private key file to ensure secure SSH authentication.**
 
