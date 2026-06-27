@@ -106,7 +106,6 @@
 
 **Example:**
 
-
         provider "oci" {
               auth             = "APIKey"
               tenancy_ocid     = "ocid1.tenancy.oc1...."
@@ -117,9 +116,6 @@
         }
 
 <img width="855" height="161" alt="a" src="https://github.com/user-attachments/assets/f772039c-8bb2-4b48-8455-553044f40e52" />
-
-
-
 
 ***
 
@@ -134,8 +130,6 @@
             terraform init
 
 <img width="1347" height="447" alt="17" src="https://github.com/user-attachments/assets/4ffd6320-4d40-421d-ba21-232c27d190bd" />
-
-
 
 ***
 
@@ -157,22 +151,29 @@
 <img width="1073" height="151" alt="19" src="https://github.com/user-attachments/assets/eaa64bda-107e-4146-8740-5bef1371a731" />
 
 ***
-image 19
+ 
+# Terraform_server is successfully created
+
 <img width="1137" height="145" alt="18" src="https://github.com/user-attachments/assets/4f28b345-4ea0-4076-a6bb-8b585831b58c" />
 
-
 ***
-image 20
+
+# Terraform_server is running succssfully
+
 <img width="1357" height="605" alt="20" src="https://github.com/user-attachments/assets/14ccae18-4e4f-4252-a99c-8382d338170b" />
+
 ***
 
-image 21
+# Now we can destroy the server as well using below command 
+
+        terraform destroy
+
 <img width="991" height="141" alt="21" src="https://github.com/user-attachments/assets/6f777aff-8349-4c2e-9c63-58539efb33fe" />
 
 ***
-image 22
+
 <img width="1205" height="141" alt="22" src="https://github.com/user-attachments/assets/c131abfb-ae50-4dda-b120-f21821a40962" />
 
 ***
 
-<img width="805" height="179" alt="oci prov para" src="https://github.com/user-attachments/assets/5f0aa5d6-ca62-4652-8fd8-4e80be3feb09" />
+<img width="1347" height="567" alt="00" src="https://github.com/user-attachments/assets/b1c8e9d8-c50c-481e-9d1b-586107d3d0ef" />
