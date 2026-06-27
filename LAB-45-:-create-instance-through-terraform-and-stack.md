@@ -1,6 +1,6 @@
 # Terraform 
 
-**Terraform, developed by HashiCorp, is a leading IaC tool that allows organizations to define their infrastructure in a declarative manner, ensuring consistency and automation. With Terraform, IT teams can efficiently manage cloud and on-premises environments, eliminating the need for manual interventions.**
+**Terraform, developed by HashiCorp, is a leading IaC (Infrastructure as code) tool that allows organizations to define their infrastructure in a declarative manner, ensuring consistency and automation. With Terraform, IT teams can efficiently manage cloud and on-premises environments, eliminating the need for manual interventions.**
 
 ***
 # Infrastructure as a code
