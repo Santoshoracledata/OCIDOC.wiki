@@ -9,10 +9,10 @@
 
 ***
 
-# The major difference between creating an OCI Compute Instance using the OCI Console and creating it using a script (Terraform, OCI CLI, or SDK) is manual provisioning vs. automated, repeatable provisioning.
+# The major difference between creating an OCI Compute Instance using the OCI Console and creating it using a script (Terraform, OCI, CLI) is manual provisioning vs. automated, repeatable provisioning.
 
 
-Feature | OCI Console | Scripting (Terraform/CLI/SDK)
+Feature | OCI Console | Scripting (Terraform/CLI/OCI)
 -- | -- | --
 Method | Manual through web interface | Automated using code
 Ease of Use | Beginner-friendly | Requires scripting knowledge
