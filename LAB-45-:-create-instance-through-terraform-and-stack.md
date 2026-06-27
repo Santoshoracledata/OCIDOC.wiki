@@ -3,7 +3,7 @@
 **Terraform, developed by HashiCorp, is a leading IaC tool that allows organizations to define their infrastructure in a declarative manner, ensuring consistency and automation. With Terraform, IT teams can efficiently manage cloud and on-premises environments, eliminating the need for manual interventions.**
 
 ***
-# infrastructure as a code
+# Infrastructure as a code
 
 **Infrastructure as code (IaC) is the ability to provision and support your computing infrastructure using code instead of manual processes and settings. Any application environment requires many infrastructure components like operating systems, database connections, and storage.**
 
@@ -21,80 +21,128 @@
 
 ***
 
-image 2
+# Keep This as it is and click next
 
 <img width="1359" height="583" alt="2" src="https://github.com/user-attachments/assets/b1a2972b-c06c-4863-bc5c-16ce5b0d8f84" />
 
 
 ***
-image 3
+
+# Here WE need Only Script To create Instance so WE just download the created script 
 
 <img width="1366" height="768" alt="3" src="https://github.com/user-attachments/assets/b524f20e-1adb-4d59-8a2f-dac83841e671" />
+
 ***
-image 4
+
+# Terraform_server stack is created 
 
 <img width="1361" height="635" alt="4" src="https://github.com/user-attachments/assets/97520daa-894f-4cf5-aade-d059cde29ff8" />
 
 ***
-image 5
+
+# - Download Terraform Configuration, The Downloaded file is in the RAR format 
 
 <img width="145" height="187" alt="5" src="https://github.com/user-attachments/assets/5837dd0f-889a-458c-a5b0-f5d99259a285" />
 
 ***
-image 6
+# - main.tf file is created and .tf is an extention stands for terrafrom file 
 
 <img width="1213" height="527" alt="6" src="https://github.com/user-attachments/assets/7d3f4d84-c85e-438d-98ab-c29e6d28692d" />
 ***
 
-image 7
+# - Now Go to Inbuild Code Editor in the OCI and create Instance.tf file and paste the content from main.tf file to instance.tf file
+
 <img width="1355" height="193" alt="7" src="https://github.com/user-attachments/assets/4ae7e5c4-8d01-4aeb-b153-599b384f1235" />
+
 ***
 
-image 8
 <img width="1298" height="426" alt="8" src="https://github.com/user-attachments/assets/d99567cf-7e5e-4be2-b77d-f555afe424b7" />
+
 ***
 
-image 9
 <img width="424" height="291" alt="9" src="https://github.com/user-attachments/assets/ca250eac-9a0c-40ab-a42e-b7456ab3ff4f" />
+
 ***
 
-image 10
+- Now We have to Generate Public key and Private key, And download these keys , for instance creation we require a public key , so here we upload a public key and 
 
 <img width="1335" height="595" alt="10" src="https://github.com/user-attachments/assets/efe29eab-7f60-46b6-b1c0-3649ddf2b44b" />
 
 ***
 
-image 11
 <img width="1349" height="647" alt="11" src="https://github.com/user-attachments/assets/9059c5bf-6ca8-4112-9c7d-a4cae89765bb" />
 
 ***
-image 12
+
+<img width="1349" height="627" alt="14" src="https://github.com/user-attachments/assets/34d8bc68-f4aa-4940-9438-c35068eb0123" />
+
+***
+
 <img width="1355" height="561" alt="12" src="https://github.com/user-attachments/assets/48591c52-faee-4011-b477-a21f98bceee2" />
 
 ***
 
-image 13
+# - Now Create primarykey.pem file that file is require while creating the instance 
+ (check the file path using PWD command at terminal)
+- Copy the Private key downloaded form API keys
+
 <img width="1353" height="589" alt="13" src="https://github.com/user-attachments/assets/ac5925ad-0fd6-4835-a500-91bf3f865d4d" />
 
 ***
+# Configure the OCI Provider Block (Manually We have to add below parameter to instance file )
 
-image 14
-<img width="1349" height="627" alt="14" src="https://github.com/user-attachments/assets/34d8bc68-f4aa-4940-9438-c35068eb0123" />
+• auth
+
+• tenancy_ocid
+
+• user_ocid
+
+• fingerprint
+
+• private_key_path
+
+• region
+
+**Example:**
+
+
+        provider "oci" {
+              auth             = "APIKey"
+              tenancy_ocid     = "ocid1.tenancy.oc1...."
+              user_ocid        = "ocid1.user.oc1...."
+              fingerprint      = "xx:xx:xx:xx:xx:xx:xx:xx:xx:xx:xx:xx:xx:xx:xx:xx"
+              private_key_path = "~/.oci/oci_api_key.pem"
+              region           = "us-phoenix-1"
+        }
+
+<img width="855" height="161" alt="a" src="https://github.com/user-attachments/assets/f772039c-8bb2-4b48-8455-553044f40e52" />
+
+
+
 
 ***
-image 15
 
-<img width="1363" height="623" alt="15" src="https://github.com/user-attachments/assets/cda843e7-0772-4ece-98f2-1a90492b33fb" />
+# Now go to  the Terminal is run below command 
+
+     cd <terraform-folder-path>
 
 ***
 
-image 16
+# Now run the terraform with below command at terminal
+
+            terraform init
+
+<img width="1347" height="447" alt="17" src="https://github.com/user-attachments/assets/4ffd6320-4d40-421d-ba21-232c27d190bd" />
+
+
+
+***
+
 <img width="1353" height="621" alt="16" src="https://github.com/user-attachments/assets/9b38ac34-235c-4dfc-9265-40ea54c92407" />
 
 
 ***
-image 17
-<img width="1347" height="447" alt="17" src="https://github.com/user-attachments/assets/4ffd6320-4d40-421d-ba21-232c27d190bd" />
+
 
 ***
 image 18
