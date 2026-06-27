@@ -65,7 +65,7 @@
 
 ***
 
-- Now We have to Generate Public key and Private key, And download these keys , for instance creation we require a public key , so here we upload a public key and 
+# - Now We have to Generate Public key and Private key, And download these keys, for instance creation we require a public key, so here we upload a public key and see configuration file preview
 
 <img width="1335" height="595" alt="10" src="https://github.com/user-attachments/assets/efe29eab-7f60-46b6-b1c0-3649ddf2b44b" />
 
