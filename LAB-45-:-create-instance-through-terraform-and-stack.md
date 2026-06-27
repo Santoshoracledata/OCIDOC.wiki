@@ -9,6 +9,24 @@
 
 ***
 
+# The major difference between creating an OCI Compute Instance using the OCI Console and creating it using a script (Terraform, OCI CLI, or SDK) is manual provisioning vs. automated, repeatable provisioning.
+
+
+Feature | OCI Console | Scripting (Terraform/CLI/SDK)
+-- | -- | --
+Method | Manual through web interface | Automated using code
+Ease of Use | Beginner-friendly | Requires scripting knowledge
+Speed | Slower for multiple instances | Very fast, especially for many instances
+Repeatability | Manual repetition | Same script creates identical resources every time
+Automation | Limited | Fully automatable
+Scalability | Not suitable for large deployments | Excellent for large-scale deployments
+Version Control | No | Yes (Git can track changes)
+Error Reduction | Higher chance of human error | Less human error once the script is tested
+Infrastructure as Code (IaC) | Not supported | Supported (Terraform)
+Best Use Case | Learning, testing, one-time deployments | Production, DevOps, CI/CD pipelines
+
+***
+
 # - The Way we Create Instance in Console the Same way we are going to create a Instance script , but instead of Creating the instance we go for **Save as Stack** option
 
 <img width="1357" height="637" alt="0" src="https://github.com/user-attachments/assets/25720bef-700a-4f3e-851b-52d157c035db" />
@@ -177,3 +195,13 @@
 ***
 
 <img width="1347" height="567" alt="00" src="https://github.com/user-attachments/assets/b1c8e9d8-c50c-481e-9d1b-586107d3d0ef" />
+
+***
+
+
+
+
+
+
+
+
