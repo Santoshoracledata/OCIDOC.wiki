@@ -45,12 +45,13 @@
 <img width="145" height="187" alt="5" src="https://github.com/user-attachments/assets/5837dd0f-889a-458c-a5b0-f5d99259a285" />
 
 ***
-# - main.tf file is created and .tf is an extention stands for terrafrom file 
+# - main.tf file is created and .tf is an extention stands for terraform file 
 
 <img width="1213" height="527" alt="6" src="https://github.com/user-attachments/assets/7d3f4d84-c85e-438d-98ab-c29e6d28692d" />
+
 ***
 
-# - Now Go to Inbuild Code Editor in the OCI and create Instance.tf file and paste the content from main.tf file to instance.tf file
+# - Now Go to Inbuild Code Editor in the OCI and create Instance.tf file and paste the content from main.tf (Instance Script)
 
 <img width="1355" height="193" alt="7" src="https://github.com/user-attachments/assets/4ae7e5c4-8d01-4aeb-b153-599b384f1235" />
 
@@ -142,14 +143,24 @@
 
 
 ***
+# Run the following command to review the execution plan and verify the resources Terraform will create:
 
+     terraform plan
 
 ***
-image 18
-<img width="1137" height="145" alt="18" src="https://github.com/user-attachments/assets/4f28b345-4ea0-4076-a6bb-8b585831b58c" />
+# Apply the Terraform Configuration
+
+**Run the following command to create the resources in OCI:**
+
+          terraform apply
+
+<img width="1073" height="151" alt="19" src="https://github.com/user-attachments/assets/eaa64bda-107e-4146-8740-5bef1371a731" />
+
 ***
 image 19
-<img width="1073" height="151" alt="19" src="https://github.com/user-attachments/assets/eaa64bda-107e-4146-8740-5bef1371a731" />
+<img width="1137" height="145" alt="18" src="https://github.com/user-attachments/assets/4f28b345-4ea0-4076-a6bb-8b585831b58c" />
+
+
 ***
 image 20
 <img width="1357" height="605" alt="20" src="https://github.com/user-attachments/assets/14ccae18-4e4f-4252-a99c-8382d338170b" />
@@ -157,12 +168,11 @@ image 20
 
 image 21
 <img width="991" height="141" alt="21" src="https://github.com/user-attachments/assets/6f777aff-8349-4c2e-9c63-58539efb33fe" />
+
 ***
 image 22
 <img width="1205" height="141" alt="22" src="https://github.com/user-attachments/assets/c131abfb-ae50-4dda-b120-f21821a40962" />
+
 ***
-
-
-
 
 <img width="805" height="179" alt="oci prov para" src="https://github.com/user-attachments/assets/5f0aa5d6-ca62-4652-8fd8-4e80be3feb09" />
