@@ -101,7 +101,7 @@ Best Use Case | Learning, testing, one-time deployments | Production, DevOps, CI
 
 ***
 
-# - Now Create primarykey.pem file that file is require while creating the instance 
+# - Now Create privatekey.pem file that file is require while creating the instance 
  (check the file path using PWD command at terminal)
 - Copy the Private key downloaded form API keys
 
