@@ -284,8 +284,36 @@ Through Terrform we creted dev instance named
 <img width="973" height="273" alt="19" src="https://github.com/user-attachments/assets/6b326b09-e477-4bf6-ab3f-5ef241a6f326" />
 
 
+***
+
+## `Terrform_server` instance is created 
+
+<img width="1355" height="591" alt="20" src="https://github.com/user-attachments/assets/3dc5798d-bd3d-4ca7-b998-371f6e0a8bca" />
+
+***
+
+## Now View the Terraform State
+- Below  command gives the terraform state
+
+        
+         terraform state list
 
 
+<img width="703" height="93" alt="21" src="https://github.com/user-attachments/assets/9f0f1ca2-7d66-4076-84f6-4a40346799c1" />
+
+***
+
+## Now Destroy the Compute Instance
+
+**To destroy only the Compute Instance without affecting other Terraform-managed resources, run the following command:**
+
+                     
+                     terraform destroy
+
+                   
+          
+<img width="1088" height="351" alt="23" src="https://github.com/user-attachments/assets/1714a430-3419-438a-a697-86aa602ea949" />
+          
 
 
 
