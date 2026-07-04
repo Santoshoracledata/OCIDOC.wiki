@@ -84,13 +84,67 @@
 
 <img width="1309" height="439" alt="10" src="https://github.com/user-attachments/assets/bb089473-9837-48e4-82d0-24d2375bda9d" />
 
+***
+
+<img width="977" height="437" alt="11" src="https://github.com/user-attachments/assets/da2db389-782d-40dc-95be-fc3f36aee546" />
 
 
+***
+
+# Now we are going to ADD TWO sub compartments under Myntra compartment So to gain this result we only need to add OCID of Myntra to child compartments
+      
+    ocid1.compartment.oc1..aaaaaaaadtsrujng3s5nooeymhchfjnd4mwi6zuatlsp4f2o6igiea57fdmq  // Myntra compartment OCID id 
 
 
+# Here under Compartment folder we add file `Myntra_sub_compartment.tf`
+
+- Then we add two modules for two sub compartments
+
+<img width="224" height="181" alt="12" src="https://github.com/user-attachments/assets/1816ee55-2b26-4695-ac8d-8be78115cca6" />
+
+## Myntra_compute_storage
+
+             module "Myntra_compute_storage"{
+                           source = "/home/santoshtan/root_compartment"
+                           compartment_ocid = "ocid1.compartment.oc1..aaaaaaaadtsrujng3s5nooeymhchfjnd4mwi6zuatlsp4f2o6igiea57fdmq" // Myntra OCID
+                           compartment_name = "Myntra_compute_storage"
+                           compartment_description = "This compartment for Myntra_compute_storage"
+                           enable_delete = "true"
+               }
 
 
+***
+
+## Myntra_network
 
 
+                    module "Myntra_network"{
+                         source = "/home/santoshtan/root_compartment"
+                         compartment_ocid = "ocid1.compartment.oc1..aaaaaaaadtsrujng3s5nooeymhchfjnd4mwi6zuatlsp4f2o6igiea57fdmq"//// Myntra OCID
+                         compartment_name = "Myntra_network"
+                         compartment_description = "This compartment for Myntra_network"
+                        enable_delete = "true"
+                 }
+
+***
+
+<img width="919" height="319" alt="13" src="https://github.com/user-attachments/assets/51de67f7-495c-433d-8d62-741ca55afebf" />
+
+***
+
+# Now Go to Myntra_sub_compartment and right click and open terminal and run below commands to create sub compartment
+
+                   Terraform init
+
+
+                   Terraform Plan
+
+
+                   Terraform apply
+
+
+After Performing above commands we created sub compartments under Myntra 
+
+<img width="1265" height="433" alt="subcompartments" src="https://github.com/user-attachments/assets/d732210f-e7b6-4a12-a448-0eeb8a7b0b24" />
 
 
