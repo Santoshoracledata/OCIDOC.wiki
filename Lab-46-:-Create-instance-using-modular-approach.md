@@ -314,8 +314,36 @@ Through Terrform we creted dev instance named
           
 <img width="1088" height="351" alt="23" src="https://github.com/user-attachments/assets/1714a430-3419-438a-a697-86aa602ea949" />
           
+***
+
+# The Terraform Modular Approach is a way of organizing Terraform code into small, reusable, and independent modules instead of writing all resources in one large main.tf file.
+
+# We are creating and arranging the files in below folder and file format 
 
 
+<img width="209" height="332" alt="24" src="https://github.com/user-attachments/assets/976adcc1-7fac-48e2-9bb2-cffb084e84a1" />
+
+
+***
+# Environments in OCI Terraform
+
+**An environment in OCI Terraform is a separate deployment of the same Terraform code for a specific purpose, such as:**
+
+* Development (Dev)
+* Testing (Test)
+* User Acceptance Testing (UAT)
+* Production (Prod)
+
+**So as per industry requirement we are following the above environments to run an application so we are now creating a different environment folders and specific instances also**
+
+<img width="1332" height="554" alt="25" src="https://github.com/user-attachments/assets/dcfb1ffa-7457-4b94-8f43-960fe470f1be" />
+
+
+***
+
+# Now all created servers are destroyed 
+
+<img width="1289" height="509" alt="26" src="https://github.com/user-attachments/assets/8b140be8-2939-48fd-aff8-79227dcdcbc5" />
 
 
 
