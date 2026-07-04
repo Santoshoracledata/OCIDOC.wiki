@@ -173,28 +173,115 @@ Environment Support | Different terraform.tfvars files can be used for developme
 
 **• This allows the compute instance configuration to dynamically use the input values provided through variables.**
 
+<img width="1069" height="417" alt="8" src="https://github.com/user-attachments/assets/a7b119fe-815e-4ca8-985c-8778c4e96a07" />
+
+***
+
+<img width="1073" height="441" alt="9" src="https://github.com/user-attachments/assets/bd30e2d7-55ba-4728-8cae-b2496388ff12" />
+
+***
+
+<img width="765" height="385" alt="10" src="https://github.com/user-attachments/assets/821913aa-cc79-473f-a7b2-084eb60f98ed" />
+
+***
+
+# In Terraform, an environment is a separate deployment of the same infrastructure for a different purpose. Each environment has its own configuration, state, and resources, even though it can use the same Terraform modules.
+
+**Common environments include**
+
+Environment | Purpose
+-- | --
+Development (Dev) | Used by developers to build and test new features.
+Testing (Test) | Used by QA teams to verify functionality before release.
+Staging (Stage/UAT) | A production-like environment used for final validation.
+Production (Prod) | The live environment used by end users.
+
+- Now we are going to create a dev Environment , which require dev folder and withing this a instance.tf file, provider.tf file and 
+
+<img width="216" height="186" alt="11" src="https://github.com/user-attachments/assets/4dd5dfbd-bd3d-4f78-bf5d-2d17b6c7e0df" />
+
+***
+
+## Create the provider.tf file inside the dev folder. 
+• Tenancy OCID
+
+• User OCID
+
+• Fingerprint
+
+• Private Key Path
+
+• Region
+
+<img width="1095" height="306" alt="12" src="https://github.com/user-attachments/assets/2b48ae61-bdad-41aa-b5bb-88ba971634b3" />
 
 
+***
 
 
+## Create the instance.tf File
+
+**Create the `instance.tf` file inside the dev folder.**
+
+**Use the module block to reference the reusable Terraform module located in the root_application folder and provide the required input values for the Development environment.**
+
+**The module configuration includes below parameters and its values**
+
+• Module name = dev_instanc
+
+• Module source path = /home/santoshtan/root_application
+
+• Display name = Terraform_server
+
+• Memory = 12
+
+• CPU count = 1
+
+<img width="609" height="253" alt="13" src="https://github.com/user-attachments/assets/b67300ae-b5c7-4d7a-a7df-9e8daa2a7076" /> 
 
 
+***
+
+# Now we can create an dev instance 
+
+- Go to dev folder and right click on the instance.tf file and click on a open terminal option.
 
 
+<img width="542" height="423" alt="14" src="https://github.com/user-attachments/assets/698d79f4-bd2b-4802-ab8c-96a44a93da9a" />
 
 
+***
 
 
+## Now run the terraform command 
+
+    terraform init 
+
+<img width="677" height="271" alt="16" src="https://github.com/user-attachments/assets/654f6ebd-85a2-423f-9407-ac423ca12d2b" />
+
+***
+
+## Review the execution plan 
+
+    terraform plan
+
+<img width="1069" height="279" alt="17" src="https://github.com/user-attachments/assets/c43809e6-2bd3-411b-95b1-7d46a4d77a1e" />
 
 
+***
+
+## terraform apply is the Terraform command that creates, updates, or deletes infrastructure to match the configuration files (.tf files).
 
 
+        terraform apply
 
 
+<img width="859" height="271" alt="18" src="https://github.com/user-attachments/assets/26148a71-5f16-4637-ac9e-56fbf4613aa9" />
 
+***
 
-
-
+Through Terrform we creted dev instance named 
+<img width="973" height="273" alt="19" src="https://github.com/user-attachments/assets/6b326b09-e477-4bf6-ab3f-5ef241a6f326" />
 
 
 
