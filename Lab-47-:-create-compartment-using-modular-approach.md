@@ -148,3 +148,17 @@ After Performing above commands we created sub compartments under Myntra
 <img width="1265" height="433" alt="subcompartments" src="https://github.com/user-attachments/assets/d732210f-e7b6-4a12-a448-0eeb8a7b0b24" />
 
 
+***
+
+# - Now in reverse order we run Terraform Destroy Command on specific terminal and delete the child comparment (Myntra_storage and Myntra_network) and parent compartment (Myntra)
+
+         Terraform Destroy
+
+***
+
+<img width="1161" height="489" alt="14" src="https://github.com/user-attachments/assets/5e3a2136-69a9-4ca3-9891-4da2ed073d6c" />
+
+
+
+
+
