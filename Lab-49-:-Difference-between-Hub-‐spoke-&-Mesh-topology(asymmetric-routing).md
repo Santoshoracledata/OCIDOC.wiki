@@ -23,189 +23,6 @@ The way the roads connect the houses determines how people travel. Similarly, a 
 
 ***
 
-# Types of Topology
-
-### There are two main types:
-
-* Physical Topology
-* Logical Topology
-
-### 1. Physical Topology
-
-Physical topology describes how devices are physically connected using cables, switches, routers, etc.
-
-Example:
-
-
-            PC1 -------- Switch -------- Server
-                            |
-                          Router
-                            |
-                         Internet
-
-
-This shows the actual physical connections.
-
-
-***
-
-### 2. Logical Topology
-
-Logical topology describes how data flows through the network, regardless of the physical layout.
-
-For example:
-
-Two computers may both connect to the same switch (physical layout).
-The switch decides how data is forwarded (logical flow).
-
-
-***
-# Common Network Topologies
-
-## 1. Star Topology (Most Common)
-
-   
-                      PC1
-                       |
-            PC2 ---- Switch ---- PC3
-                       |
-                      PC4
-
-**How it Works**
-
-* All devices connect to a central switch.
-* Devices do not communicate directly; they communicate through the switch.
-
-**Advantages**
-
-* Easy to manage.
-* Easy to add new devices.
-* If one cable fails, only that device is affected.
-* High performance.
-
-**Disadvantages**
-
-* If the central switch fails, the entire network stops.
-* Real-World Example
-
-Most office and enterprise LANs use a star topology.
-
-***
-
-## 2. Bus Topology
-
-          PC1 ---- PC2 ---- PC3 ---- PC4
-
-
-**How it Works**
-
-All devices share a single communication cable.
-
-**Advantages**
-
-* Low cost.
-* Simple for small networks.
-
-**Disadvantages**
-
-* A break in the main cable can bring down the entire network.
-* Performance decreases as more devices are added.
-
-This topology is rarely used today.
-
-
-***
-
-## 3. Ring Topology
-
-                PC1 ---- PC2
-                |         |
-               PC4 ---- PC3
-
-**How it Works**
-
-Each device connects to two neighboring devices, forming a closed loop.
-
-**Advantages**
-
-**Predictable data transmission.**
-**Equal access for all devices.**
-
-**Disadvantages**
-
-A single failure can disrupt the ring unless redundancy is built in.
-
-***
-
-## 4. Mesh Topology
-
-          PC1
-         / | \
-       /   |  \
-       PC2---PC3
-       \   | /
-         \ |/
-          PC4
-
-**How it Works**
-
-Each device connects to many or all other devices.
-
-**Advantages**
-
-* Very reliable.
-* Multiple paths exist between devices.
-* High fault tolerance.
-
-**Disadvantages**
-* Expensive.
-* Complex to manage.
-* Real-World Example
-
-Often used between routers in large enterprise or service provider networks.
-
-***
-
-## 5. Tree Topology
-
-            Core Switch
-             /      \
-     Access SW1   Access SW2
-      /    \         /    \
-    PC1   PC2      PC3   PC4
-
-## Advantages
-
-* Highly scalable.
-* Easy to expand.
-
-## Disadvantages
-
-* Failure of the core switch affects many connected devices.
-* Real-World Example
-
-Corporate campuses and data centers.
-
-***
-
-## 6. Hybrid Topology
-
-A combination of two or more topologies.
-
-Example:
-
-          Core Switch
-         /           \
-     Star LAN      Star LAN
-         \           /
-          Mesh Connection
-
-
-Large organizations commonly use hybrid designs.
-
-
-***
-
 # Hub-and-Spoke Topology in Oracle Cloud Infrastructure (OCI)
 
 ## What is Hub-and-Spoke Topology?
@@ -265,7 +82,104 @@ Instead of:
 **The Hub becomes the central connection point.**
 
 
-# Hub-and-Spoke topology is a network architecture where a central Hub VCN connects to multiple Spoke VCNs. The Hub contains shared networking resources such as Internet Gateway, NAT Gateway, DRG, Firewall, Bastion Host, and Service Gateway, while the Spoke VCNs host application workloads like Development, Testing, and Production environments.
+## Hub-and-Spoke topology is a network architecture where a central Hub VCN connects to multiple Spoke VCNs. The Hub contains shared networking resources such as Internet Gateway, NAT Gateway, DRG, Firewall, Bastion Host, and Service Gateway, while the Spoke VCNs host application workloads like Development, Testing, and Production environments.
+
+
+# Components of the Hub
+
+The Hub VCN usually contains shared infrastructure:
+
+* Internet Gateway
+* NAT Gateway
+* Service Gateway
+* Dynamic Routing Gateway (DRG)
+* Bastion Host
+* Firewall or Network Virtual Appliance
+* Shared DNS services
+* Logging and Monitoring
+
+These services are used by all connected Spoke VCNs.
+
+# Components of the Spokes
+
+Each Spoke VCN typically hosts application-specific resources.
+
+Example:
+
+**Development VCN**
+
+* Web Server
+* Application Server
+* Database
+
+**Testing VCN**
+
+* Test Applications
+* Test Database
+
+**Production VCN**
+
+* Production Web Servers
+* Production Application Servers
+* Production Databases
+
+
+# Traffic Flow
+
+ Internet to Application
+
+                       Internet
+                         |
+                   Internet Gateway
+                        |
+                      Hub VCN
+                        |
+                 Production VCN
+                        |
+                    Web Server
+
+
+# ommunication Between Two Spokes
+
+Suppose Development needs to access Production.
+
+                     Development VCN
+                            |
+                            |                     
+                         Hub VCN
+                            |
+                            |
+                     Production VCN
+
+The Hub uses route tables and security policies to forward the traffic.
+
+# Why Do We Use Hub-and-Spoke?
+
+Without Hub-and-Spoke:
+
+                       Dev <------> Test
+                         \          /
+                          \        /
+                           \      /
+                             Prod
+
+Every VCN must connect to every other VCN.
+
+As the number of VCNs grows, the network becomes difficult to manage.
+
+
+# With Hub-and-Spoke:
+
+             Hub
+          /   |   \
+       Dev  Test  Prod
+
+Each VCN only needs a connection to the Hub.
+
+
+***
+
+
 
                  Internet
                     |
@@ -288,12 +202,12 @@ Instead of:
 
 ### Advantages
 
-*  Centralized security
+* Centralized security
 * Shared networking resources
 * Easier management
 * Better scalability
-*  Lower infrastructure cost
-*  Better isolation between environments
+* Lower infrastructure cost
+* Better isolation between environments
 
 ***
 
@@ -304,15 +218,19 @@ Instead of:
 Mesh topology is a network architecture where every VCN is directly connected to every other VCN. Unlike Hub-and-Spoke, there is no central Hub VCN. This allows direct communication between VCNs.
 
 Diagram
-          Dev VCN
-         /       \
-        /         \
-   Test VCN ----- Prod VCN
+
+           Dev VCN
+          /       \
+         /         \
+     Test VCN ----- Prod VCN
 
 In this design:
 
+
 Dev ↔ Test
+
 Dev ↔ Prod
+
 Test ↔ Prod
 
 All VCNs have direct connectivity.
@@ -395,6 +313,50 @@ Traffic from Dev → Prod:
 Dev → Prod
 
 Direct communication without a Hub.
+
+
+***
+# Interview Questions Answer
+
+Q. What is Mesh Topology?
+
+Answer:
+
+             Mesh topology is a network architecture where every VCN is directly connected to every other VCN, enabling direct communication 
+             without a central hub. 
+
+
+### Q. What is Asymmetric Routing?
+
+Answer:
+
+              Asymmetric routing occurs when request traffic and response traffic use different network paths. 
+              This can create problems for stateful firewalls because they expect both directions of a session to pass through the same device.
+
+### Q. Why is Asymmetric Routing a Problem?
+
+Answer:
+
+              Because stateful firewalls maintain session information. If return traffic takes a different path, 
+             the firewall handling the response may not recognize the session and can drop the packets, causing connectivity issues.
+
+
+### Q. Which topology is better for large OCI environments?
+
+Answer:
+
+              For most enterprise OCI deployments, Hub-and-Spoke is preferred because it centralizes routing and security, 
+              simplifies management, and helps maintain predictable, symmetric traffic flows.
+
+
+### Q. Why do enterprises use Hub-and-Spoke instead of Mesh?
+
+           "Hub-and-Spoke centralizes networking and security services, making the environment easier to scale, secure, and troubleshoot. 
+          Shared services such as firewalls, NAT Gateways, and DRGs are hosted in the Hub, reducing duplication and operational overhead. 
+           While Mesh offers direct communication and lower latency, it becomes increasingly complex as the number of VCNs grows and can 
+          introduce routing challenges such as asymmetric routing if not carefully designed. For these reasons, 
+           Hub-and-Spoke is generally the preferred architecture for enterprise OCI deployments."
+
 
 
 
