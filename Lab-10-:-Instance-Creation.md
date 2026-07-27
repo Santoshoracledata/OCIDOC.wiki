@@ -32,7 +32,9 @@
 <img width="1366" height="768" alt="image" src="https://github.com/user-attachments/assets/01e34d0c-ff14-4af5-b8c0-af2dad547093" />
 
 ***
+- In Applied filters select compartment Hub_compute_and_storage_compartment
 - Then Click on Create Instance button
+
 <img width="1366" height="768" alt="image" src="https://github.com/user-attachments/assets/22eca5f0-33af-43d0-8000-38629fa766fb" />
 
 ***
