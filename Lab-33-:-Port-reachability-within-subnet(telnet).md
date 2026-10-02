@@ -92,13 +92,16 @@
 
 11.Source CIDR will be the IP address of network from which we need to allow login to server
 
-<img width="965" height="503" alt="ipmy" src="https://github.com/user-attachments/assets/d286ab5e-1a13-435d-bb4f-c2a2ed1af098" />
+<img width="1352" height="497" alt="whatismyip" src="https://github.com/user-attachments/assets/78cae646-916a-43fe-8fa6-49d4887bf6b4" />
+
+## Note : Laptops Public IP will change after some time so when we again try to connect to putty at each time we have to add public IP of my laptop to Ingress Rule if not added then login via putty to instance will fail 
+
 
 ***
 
 12.Select TCP protocol and Port will be 22 as we are using SSH connection
 
-<img width="1300" height="484" alt="187" src="https://github.com/user-attachments/assets/4ef78044-b4aa-4b03-bc76-0e431952e350" />
+<img width="1363" height="667" alt="ingress" src="https://github.com/user-attachments/assets/0192f8b0-e158-435a-83c6-1c8976aad13a" />
 
 ***
 
