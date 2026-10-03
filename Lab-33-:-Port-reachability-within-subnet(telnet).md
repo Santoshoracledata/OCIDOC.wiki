@@ -172,6 +172,13 @@
 <img width="1363" height="733" alt="telnetfinal" src="https://github.com/user-attachments/assets/db0b6051-b025-41a4-b188-150774e61014" />
 
 
+***
+
+<img width="1312" height="1199" alt="340ebd5e-74c5-454b-8d9f-a737992c9839" src="https://github.com/user-attachments/assets/58205279-80be-459c-bdf4-962b3c1b437d" />
+
+
+# “In this lab, I validate east-west connectivity between two OCI Compute instances within the same subnet. I use Telnet to test a specific TCP port. If the connection fails, I verify the destination service is listening, the OCI Security List or NSG permits the required port, the OS firewall allows the traffic, and that both instances have valid private-IP connectivity. Since the instances are within the same VCN, traffic uses OCI's local routing rather than an Internet Gateway.”
+
 
 
 
