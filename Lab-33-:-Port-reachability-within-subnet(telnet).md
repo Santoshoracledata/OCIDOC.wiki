@@ -152,7 +152,11 @@
 
 ***
 
-6.Since there is no egress rule with TCP protocol, this telnet command is unable to download files
+6.Since there is no egress rule with TCP protocol, this telnet command is unable to download files , Add Ingress rule 
+
+<img width="1363" height="619" alt="tcp" src="https://github.com/user-attachments/assets/cf6d0ff2-499d-47e1-9db4-bc16a46fc955" />
+
+
 
 
 ***
@@ -163,14 +167,13 @@
 
 ***
 
-
 8. Now again we try to run command telnet to check the port connectivity. and this time we connect with port successfully
 
+<img width="1363" height="733" alt="telnetfinal" src="https://github.com/user-attachments/assets/db0b6051-b025-41a4-b188-150774e61014" />
 
-***
 
 
-<img width="1340" height="442" alt="197" src="https://github.com/user-attachments/assets/811c5bdc-c68f-4c9d-91e9-20937df23bd7" />
+
 
 
 
