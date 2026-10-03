@@ -76,14 +76,17 @@ Hub_compute_and_storage_compartment
 -scolll down
 <img width="1366" height="768" alt="image" src="https://github.com/user-attachments/assets/f72bc62e-eb3a-40ef-830e-f9d658eb5ba0" />
 
-- give name as HUB_COMPARTMENT
-<img width="1366" height="768" alt="image" src="https://github.com/user-attachments/assets/d2d1a422-71ec-4bd5-87fb-6680b9ed9bce" />
+- give name as HUB_NETWORK
 
-- configure VCN select CIDR block to 24 that is 10.0.0.0/24 (10.0.0.0/16 is a default IP present in VCN )
+- configure VCN select CIDR block to 24 that is 10.0.0.0/24 (10.0.0.0/16 is a default IP present in VCN change it to as per our convenient IP Masking)
+
+<img width="1341" height="647" alt="vcn" src="https://github.com/user-attachments/assets/3f523707-0f87-4507-95e0-c39844f9351d" />
+
 <img width="1366" height="768" alt="image" src="https://github.com/user-attachments/assets/5c3d94c5-0e90-4a74-a891-cfcdf924f22b" />
 
-- Below that we are going to create to subnets which is ranging from  IP 10.0.0.0/24  to 10.0.0.128/25 
-<img width="1366" height="768" alt="image" src="https://github.com/user-attachments/assets/62d04447-0511-4ec8-aabf-b8000b0432de" />
+- Below that we are going to create to subnets which is ranging from  IP 10.0.0.0/25  to 10.0.0.128/25 
+
+<img width="1366" height="768" alt="image" src="https://github.com/user-attachments/assets/bbab0388-713f-4b76-bea3-df7c1592c613" />
 
 - Then Click on CREATE button 
 
