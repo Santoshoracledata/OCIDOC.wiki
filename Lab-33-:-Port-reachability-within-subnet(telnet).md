@@ -140,13 +140,15 @@
 
 4.Now try to run telnet
 
-<img width="655" height="409" alt="telnet1" src="https://github.com/user-attachments/assets/936c8138-144c-4b9b-ad1d-d530b8bfabfb" />
+<img width="704" height="533" alt="pingtelnet" src="https://github.com/user-attachments/assets/4c7d05fd-2ce8-4a25-8eee-e867a83d14e6" />
+
 
 ***
 
 5.First install the telnet
 
-<img width="658" height="411" alt="12tel" src="https://github.com/user-attachments/assets/50ebdf48-be4d-439b-8dac-2de9cd22c429" />
+<img width="1342" height="645" alt="telnetinstall" src="https://github.com/user-attachments/assets/ba4944e1-4e75-47ab-ae2b-9b36b796cd16" />
+
 
 ***
 
