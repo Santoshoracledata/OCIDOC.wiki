@@ -199,8 +199,9 @@ So the troubleshooting chain is:
              ▼
         CONNECTION OK
 
+***
 
-
+# “If a public OCI compute instance is not reachable through SSH, I troubleshoot layer by layer. First I verify the TCP 22 ingress rule, then the subnet route table for the default route to the Internet Gateway, then verify that the Internet Gateway exists and is attached to the VCN. Finally, I validate the instance public IP, OS firewall and SSH service. In this lab, deleting each network component deliberately demonstrates how the connectivity path breaks and how to restore it.”
 
 
 
