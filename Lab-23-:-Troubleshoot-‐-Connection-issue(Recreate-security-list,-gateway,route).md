@@ -91,10 +91,9 @@ Egress rule is outgoing traffic from your network, which is lenient in nature.
 
 ***
 
-# Brief About this Lab 
+# IN BRIEF SCENARIO AND FLOW DIAGRAM WITH PROPAR TABLE IS EXPLAINED 
 
 <img width="1536" height="1024" alt="OCI Network Troubleshooting Lab Flowchart" src="https://github.com/user-attachments/assets/578ea51d-3acd-4ff1-8a3f-e2a7107f10de" />
-
 
    
 ***
