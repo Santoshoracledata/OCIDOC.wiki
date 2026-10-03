@@ -67,7 +67,7 @@ Egress rule is outgoing traffic from your network, which is lenient in nature.
 - here route details are not available so network error is coming while login 
 <img width="659" height="414" alt="network error msg" src="https://github.com/user-attachments/assets/406a2212-c86e-44a1-b547-24cf2d5d2c48" />
 
-- Now Go to gateway tab and delete the default gateway add then will try to add the route then 
+- Now Go to gateway tab and delete the Internet gateway add then will try to add the route then 
 <img width="1366" height="768" alt="image" src="https://github.com/user-attachments/assets/606099d0-6a9e-437b-818b-f068724eef43" />
 
 - Now try to create route rule , then there no any gateway to add a route
@@ -89,19 +89,116 @@ Egress rule is outgoing traffic from your network, which is lenient in nature.
 
 
 
+***
+
+# Brief About this Lab 
+
+<img width="1536" height="1024" alt="OCI Network Troubleshooting Lab Flowchart" src="https://github.com/user-attachments/assets/578ea51d-3acd-4ff1-8a3f-e2a7107f10de" />
 
 
+   
+***
+
+                 USER / ADMIN
+                     │
+                     │ SSH / TCP 22
+                     ▼
+                 PuTTY / SSH
+                     │
+                     ▼
+                  INTERNET
+                     │
+                     ▼
+             INTERNET GATEWAY
+                     │
+                     ▼
+        ┌──────────────────────────┐
+        │        HUB VCN           │
+        │                          │
+        │     PUBLIC SUBNET        │
+        │          │               │
+        │    COMPUTE INSTANCE     │
+        │      Public IP           │
+        │          │               │
+        │   ┌──────▼────────┐      │
+        │   │ Security List │      │
+        │   │ TCP 22 IN     │      │
+        │   └───────────────┘      │
+        │          │               │
+        │   ┌──────▼────────┐      │
+        │   │  Route Table   │      │
+        │   │ 0.0.0.0/0     │      │
+        │   │     → IGW      │      │
+        │   └───────────────┘      │
+        └──────────────────────────┘
+                     │
+                     ▼
+              SSH CONNECTION OK
 
 
+***
+# Troubleshooting sequence
 
 
+Step | Action | Expected result
+-- | -- | --
+1 | Verify SSH/TCP 22 works | ✅ Connection successful
+2 | Delete TCP 22 ingress rule | ❌ SSH fails
+3 | Recreate TCP 22 ingress rule | ✅ SSH works
+4 | Delete 0.0.0.0/0 → IGW route | ❌ Network/SSH fails
+5 | Delete Internet Gateway | ❌ Route has no valid gateway
+6 | Recreate Internet Gateway | Gateway becomes available
+7 | Recreate 0.0.0.0/0 → IGW route | ✅ SSH works again
 
 
+***
+
+# Brief technical note
+
+For a public OCI compute instance, successful Internet-based SSH connectivity depends on the network path being correctly configured:
+
+**1. Security List / NSG**
+Must permit TCP port 22 inbound from the required source.
+
+**2. Route Table**
+
+The subnet's route table needs an appropriate route, commonly:
+
+  
+        Destination: 0.0.0.0/0
+        Target:      Internet Gateway
+
+**3. Internet Gateway**
+The VCN needs an Internet Gateway attached, and the route must reference that gateway.
+
+**4. Compute Instance**
+The instance needs a reachable public IP and the operating-system firewall must also permit SSH.
+
+So the troubleshooting chain is:
 
 
-
-
-
+         TCP 22 allowed?
+             │
+             ├── NO → Fix Security List / NSG
+             │
+             ▼ YES
+        Route 0.0.0.0/0 exists?
+             │
+             ├── NO → Recreate Route Rule
+             │
+             ▼ YES
+        Internet Gateway exists & attached?
+             │
+             ├── NO → Recreate/attach IGW
+             │
+             ▼ YES
+        OS firewall / SSH service?
+             │
+             ▼
+         TEST PuTTY
+             │
+             ▼
+        CONNECTION OK
 
 
 
